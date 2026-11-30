@@ -1,5 +1,7 @@
 # trnch-bot-examples
 
+[![Trnch on HEY Research Lab](https://heyresearch.xyz/api/badge/trnch)](https://heyresearch.xyz/project/trnch?utm_source=badge&utm_medium=readme)
+
 Minimal Node.js examples for the TRNCH bot API.
 
 TRNCH is the trading terminal for Robinhood Chain (chain ID 4663).
