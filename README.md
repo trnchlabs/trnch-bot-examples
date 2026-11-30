@@ -54,6 +54,11 @@ node --env-file=.env examples/heat-webhook.mjs
 | `examples/heat-feed.mjs` | Polls `/heat` with `since`/`nextSince` and prints tokens as they enter Heat. |
 | `examples/heat-webhook.mjs` | Tiny `node:http` server that verifies `X-TRNCH-Signature` and prints `heat.entry` events. Needs `TRNCH_WEBHOOK_SECRET`. |
 | `examples/best-route-quote.mjs` | Asks `/quote` for the best route and prints the answer. Does not sign or send anything. |
+| `examples/registry-check.mjs` | Reads `categoryOf(token)` on the on-chain exclusion registry ([0x4eB7...229D](https://robinhoodchain.blockscout.com/address/0x4eB7399C64780c1026bBEA809FA3f59FCEc6229D)) with one `eth_call`. No key, no package. `TOKEN=0x... node examples/registry-check.mjs` |
+
+## Check a token on chain, no API
+
+Every token trnch keeps out of the Heat is recorded since Nov 27, 2026 in `TrnchExclusionRegistry` on Robinhood Chain, with a public category: `categoryOf(token)` returns 0 (not flagged) or 1-9 (scam contract, linked to a past rug, heavy sell tax, cannot sell, coordinated launch, copycat, liquidity pulled, dumped, other risk). Warn before a buy rather than blocking, so holders can still sell. See `examples/registry-check.mjs` and https://trnch.fun/registry.
 
 ## Safety
 
