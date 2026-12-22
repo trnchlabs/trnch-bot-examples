@@ -56,6 +56,7 @@ node --env-file=.env examples/heat-webhook.mjs
 | `examples/heat-feed.mjs` | Polls `/heat` with `since`/`nextSince` and prints tokens as they enter Heat. |
 | `examples/heat-webhook.mjs` | Tiny `node:http` server that verifies `X-TRNCH-Signature` and prints `heat.entry` events. Needs `TRNCH_WEBHOOK_SECRET`. |
 | `examples/best-route-quote.mjs` | Asks `/quote` for the best route and prints the answer. Does not sign or send anything. |
+| `examples/top-volume.mjs` | Prints the 24-hour top volume ranking of Robinhood Chain from `/api/bot/v1/top-volume` (stablecoins and Stock Tokens left out), with the `cta` line of each token. No key. `LIMIT=10 node examples/top-volume.mjs` |
 | `examples/registry-check.mjs` | Reads `categoryOf(token)` on the on-chain exclusion registry ([0x4eB7...229D](https://robinhoodchain.blockscout.com/address/0x4eB7399C64780c1026bBEA809FA3f59FCEc6229D)) with one `eth_call`. No key, no package. `TOKEN=0x... node examples/registry-check.mjs` |
 
 ## Check a token on chain, no API
