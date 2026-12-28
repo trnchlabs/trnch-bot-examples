@@ -58,6 +58,7 @@ node --env-file=.env examples/heat-webhook.mjs
 | `examples/best-route-quote.mjs` | Asks `/quote` for the best route and prints the answer. Does not sign or send anything. |
 | `examples/top-volume.mjs` | Prints the 24-hour top volume ranking of Robinhood Chain from `/api/bot/v1/top-volume` (stablecoins and Stock Tokens left out), with the `cta` line of each token. No key. `LIMIT=10 node examples/top-volume.mjs` |
 | `examples/buy-errors.mjs` | Builds a buy on `/buy`. When the call is refused it prints `error` and `fix`, corrects the call once and retries, never above `MAX_USD`. Returns an unsigned transaction, signs nothing. `TOKEN=0x... AMOUNT_USD=0.5 node --env-file=.env examples/buy-errors.mjs` |
+| `examples/elysium-check.mjs` | Prints the sell test of an Elysium token pool by pool, and the pool that decides the result (the worst of those tested). No key, no package. `TOKEN=0x... node examples/elysium-check.mjs` |
 | `examples/registry-check.mjs` | Reads `categoryOf(token)` on the on-chain exclusion registry ([0x4eB7...229D](https://robinhoodchain.blockscout.com/address/0x4eB7399C64780c1026bBEA809FA3f59FCEc6229D)) with one `eth_call`. No key, no package. `TOKEN=0x... node examples/registry-check.mjs` |
 
 ## Check a token on chain, no API
