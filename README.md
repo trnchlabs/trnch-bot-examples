@@ -7,7 +7,7 @@ Minimal Node.js examples for the TRNCH bot API.
 TRNCH is the trading terminal for Robinhood Chain (chain ID 4663).
 
 - **Heat**: every new pool on Robinhood Chain gets a live momentum score, screened by Trnch.
-- **Trade**: every swap is quoted across eight routers (KyberSwap, LI.FI, Uniswap, 0x, SushiSwap, 1inch, Velora, Nordstern), and the best route wins. It is non-custodial: users sign in their own wallet.
+- **Trade**: every swap is quoted across nine routers (KyberSwap, LI.FI, Uniswap, 0x, SushiSwap, 1inch, Velora, Nordstern, FlowRouter), and the best route wins. It is non-custodial: users sign in their own wallet.
 - **Free open bot API**: free rug check, wallet scan and quotes without a key; with a key, the live Heat feed, buy/sell at the best route in one call, and wallet alerts. Your keys stay with your bot.
 
 ## What the API does
@@ -25,7 +25,7 @@ Authorization: Bearer trnch_bot_YOUR_KEY
 | `GET /check?token=0x...` | no | Rug and honeypot check of a token: `status`, `category`, `rugged`, `dumped`, `copyOf`. `unknown` means not seen by Trnch, not a pass. |
 | `GET /scan?wallet=0x...` | no | Checks every ERC-20 a wallet holds, flagged tokens first, with `canSell` and a sell hint. |
 | `GET /top`, `GET /stats` | no | Best new tokens of the last 24 hours, and live public numbers. |
-| `POST /quote` | no | Best route across eight routers. Body: `tokenIn`, `tokenOut`, `amountIn` (smallest unit), optional `decimalsIn`, `decimalsOut`, `slippage` (a fraction, `0.01` is 1%). Net of the Trnch fee (`feeBps`). |
+| `POST /quote` | no | Best route across nine routers. Body: `tokenIn`, `tokenOut`, `amountIn` (smallest unit), optional `decimalsIn`, `decimalsOut`, `slippage` (a fraction, `0.01` is 1%). Net of the Trnch fee (`feeBps`). |
 | `GET /heat[?since=<epoch ms or ISO date>]` | key | The live Heat race. With `since`, only tokens that entered Heat after it; pass the `nextSince` of each response to your next call. |
 | `POST /buy` | key | One call to buy. Body: `token` plus `amountUsd` (paid in USDG) or `amountIn` (+ optional `tokenIn`); optional `slippageBps`. Returns `{ router, feeBps, quote, approval, tx, chainId, from }`. |
 | `POST /sell` | key | One call to sell for USDG. Body: `token` plus `percent` or `amount`; optional `slippageBps`. Same response as `/buy`. |
@@ -59,6 +59,7 @@ node --env-file=.env examples/heat-webhook.mjs
 | `examples/top-volume.mjs` | Prints the 24-hour top volume ranking of Robinhood Chain from `/api/bot/v1/top-volume` (stablecoins and Stock Tokens left out), with the `cta` line of each token. No key. `LIMIT=10 node examples/top-volume.mjs` |
 | `examples/buy-errors.mjs` | Builds a buy on `/buy`. When the call is refused it prints `error` and `fix`, corrects the call once and retries, never above `MAX_USD`. Returns an unsigned transaction, signs nothing. `TOKEN=0x... AMOUNT_USD=0.5 node --env-file=.env examples/buy-errors.mjs` |
 | `examples/elysium-check.mjs` | Prints the sell test of an Elysium token pool by pool, and the pool that decides the result (the worst of those tested). No key, no package. `TOKEN=0x... node examples/elysium-check.mjs` |
+| `examples/check-list.mjs` | Checks 1 to 20 tokens in one call to `/check/batch` and prints the summary of each, with the buy link when the token passed the buy screen. No key, no package. `node examples/check-list.mjs 0xTOKEN_A 0xTOKEN_B` |
 | `examples/registry-check.mjs` | Reads `categoryOf(token)` on the on-chain exclusion registry ([0x4eB7...229D](https://robinhoodchain.blockscout.com/address/0x4eB7399C64780c1026bBEA809FA3f59FCEc6229D)) with one `eth_call`. No key, no package. `TOKEN=0x... node examples/registry-check.mjs` |
 
 ## Check a token on chain, no API
